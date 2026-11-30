@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mavi Kod – Hesap ve Veri Silme</title>
+  <meta name="description" content="Mavi Kod skor tablosu kaydını ve skorları silme.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root {
+      --bg: #f5f8fd; --card: #ffffff; --text: #111a26; --muted: #56606e;
+      --accent: #1f6fe5; --line: #dbe4f0; --soft: #e8f0fc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a1424; --card: #111f35; --text: #e6edf7; --muted: #9eabbd;
+        --accent: #6fb0ff; --line: #22334d; --soft: #15284a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    header img { width: 64px; height: 64px; border-radius: 16px; }
+    h1 { font-size: 1.7rem; margin: 0; line-height: 1.2; }
+    .updated { color: var(--muted); font-size: .9rem; margin: 4px 0 24px; }
+    .highlight {
+      background: var(--soft); border-left: 4px solid var(--accent);
+      padding: 14px 18px; border-radius: 10px; margin: 0 0 28px; font-weight: 500;
+    }
+    h2 { font-size: 1.2rem; color: var(--accent); margin: 32px 0 10px; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--soft); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    a { color: var(--accent); }
+    .en { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    .en h2 { color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Mavi Kod ikonu">
+    <h1>Mavi Kod<br>Hesap ve Veri Silme</h1>
+  </header>
+  <p class="updated">Son güncelleme: 30 Kasım 2026</p>
+
+  <p class="highlight">Mavi Kod'da tek "hesap" skor tablosu kaydıdır (takma ad + skorlar). Bu kaydı ve tüm skorlarını istediğin zaman kalıcı olarak silebilirsin.</p>
+
+  <h2>1. Uygulama içinden silme (anında)</h2>
+  <ol>
+    <li>Mavi Kod'u aç, ana menüde <strong>🏆 Skor Tablosu</strong>'na dokun.</li>
+    <li>Alttaki kendi satırında <strong>Adı değiştir</strong>'e dokun.</li>
+    <li><strong>Skor tablosu kaydımı ve skorlarımı sil</strong>'e dokun, onaylamak için bir kez daha dokun.</li>
+  </ol>
+  <p>Takma adın, oyuncu kimliğin ve tüm skorların sunucudan anında silinir.</p>
+
+  <h2>2. E-posta ile silme</h2>
+  <p>Uygulamaya erişemiyorsan <a href="mailto:drtekinakyazi@gmail.com?subject=Mavi%20Kod%20veri%20silme">drtekinakyazi@gmail.com</a> adresine <strong>"Mavi Kod veri silme"</strong> konulu bir e-posta gönder ve skor tablosundaki takma adını yaz. Talebin en geç 30 gün içinde işlenir.</p>
+
+  <h2>Neler silinir, neler kalır?</h2>
+  <table>
+    <tr><th>Veri</th><th>Durum</th></tr>
+    <tr><td>Takma ad, oyuncu kimliği, gizli anahtar özeti</td><td>Kalıcı olarak silinir</td></tr>
+    <tr><td>Tüm skorlar ve koşu sonuçları</td><td>Kalıcı olarak silinir</td></tr>
+    <tr><td>Cihazdaki en yüksek puan, kalp kumbarası, karakterler</td><td>Cihazında kalır; uygulamayı kaldırınca silinir</td></tr>
+  </table>
+  <p>Silinen veriler için ayrıca bir saklama süresi yoktur; yedeklerden de en geç 30 gün içinde çıkar.</p>
+
+  <section class="en">
+    <h2>English</h2>
+    <p>To delete your Mavi Kod leaderboard profile (nickname) and all your scores: open the app → Leaderboard → "Adı değiştir" (Change name) → "Skor tablosu kaydımı ve skorlarımı sil" (Delete my leaderboard profile and scores) and tap again to confirm. Deletion is immediate and permanent. Alternatively email drtekinakyazi@gmail.com with the subject "Mavi Kod data deletion" and your nickname; requests are processed within 30 days. Locally stored data (high score, hearts, characters) stays on your device until you uninstall the app.</p>
+  </section>
+
+  <footer>© 2026 Mavi Kod · <a href="./">Gizlilik Politikası</a> · <a href="hesap-silme.html">Hesap ve veri silme</a></footer>
+</main>
+</body>
+</html>

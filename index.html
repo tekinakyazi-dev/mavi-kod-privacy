@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mavi Kod – Gizlilik Politikası</title>
+  <meta name="description" content="Mavi Kod gizlilik politikası: hesap gerekmez, skor tablosu isteğe bağlıdır, reklam ve izleme yoktur.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root {
+      --bg: #f5f8fd; --card: #ffffff; --text: #111a26; --muted: #56606e;
+      --accent: #1f6fe5; --line: #dbe4f0; --soft: #e8f0fc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a1424; --card: #111f35; --text: #e6edf7; --muted: #9eabbd;
+        --accent: #6fb0ff; --line: #22334d; --soft: #15284a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+    header img { width: 64px; height: 64px; border-radius: 16px; }
+    h1 { font-size: 1.7rem; margin: 0; line-height: 1.2; }
+    .updated { color: var(--muted); font-size: .9rem; margin: 4px 0 24px; }
+    .highlight {
+      background: var(--soft); border-left: 4px solid var(--accent);
+      padding: 14px 18px; border-radius: 10px; margin: 0 0 28px; font-weight: 500;
+    }
+    h2 { font-size: 1.2rem; color: var(--accent); margin: 32px 0 10px; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--soft); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    a { color: var(--accent); }
+    .en { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    .en h2 { color: var(--muted); }
+    footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="Mavi Kod ikonu">
+    <h1>Mavi Kod<br>Gizlilik Politikası</h1>
+  </header>
+  <p class="updated">Son güncelleme: 30 Kasım 2026</p>
+
+  <p class="highlight">Mavi Kod'u oynamak için hesap gerekmez. Yalnızca skor tablosuna katılmayı seçersen, seçtiğin takma ad ve oyun skorların sunucumuzda saklanır. Reklam, analitik ya da izleme aracı yoktur ve hiçbir veri üçüncü taraflarla paylaşılmaz veya satılmaz.</p>
+
+  <h2>Cihazında saklananlar</h2>
+  <p>Aşağıdakiler yalnızca senin cihazında tutulur, sunucuya gönderilmez ve uygulama kaldırılınca silinir:</p>
+  <ul>
+    <li>En yüksek puanın ve ses tercihin</li>
+    <li>Kalp kumbaranın bakiyesi, açtığın ve seçtiğin karakter</li>
+  </ul>
+
+  <h2>Skor tablosu (isteğe bağlı)</h2>
+  <p>Skor tablosuna katılmak tamamen isteğe bağlıdır. Katılırsan aşağıdaki veriler sunucumuza gönderilir:</p>
+  <table>
+    <tr><th>Veri</th><th>Neden</th></tr>
+    <tr><td>Takma ad (senin seçtiğin, 3–16 karakter)</td><td>Skor tablosunda herkese açık olarak görünür</td></tr>
+    <tr><td>Rastgele üretilmiş oyuncu kimliği ve gizli anahtar</td><td>Skorlarının sana ait olduğunu doğrulamak. Anahtarın yalnızca şifrelenmiş özeti saklanır</td></tr>
+    <tr><td>Koşu sonuçları: puan, mesafe, kurtarılan hasta, toplanan kalp, koşu süresi, karakter ve tarih</td><td>Haftalık, aylık ve tüm zamanlar sıralamalarını oluşturmak ve hileli skorları ayıklamak</td></tr>
+  </table>
+  <p>Ad, e-posta, telefon numarası, konum, cihaz kimliği ya da reklam kimliği toplanmaz. Takma adına gerçek adını ya da kişisel bilgilerini yazmamanı öneririz.</p>
+
+  <h2>Verilerin saklandığı yer ve güvenliği</h2>
+  <ul>
+    <li>Skor tablosu verileri <a href="https://supabase.com/privacy">Supabase</a> altyapısında, Avrupa Birliği'ndeki (Almanya) sunucularda saklanır.</li>
+    <li>Uygulama ile sunucu arasındaki tüm bağlantılar HTTPS ile şifrelenir.</li>
+    <li>Veritabanına doğrudan erişim kapalıdır; uygulama yalnızca skor gönderme ve sıralama okuma işlemlerini yapabilir.</li>
+  </ul>
+
+  <h2>Saklama süresi ve silme</h2>
+  <p>Skor tablosu verilerin, sen silene kadar saklanır. İstediğin zaman silebilirsin:</p>
+  <ul>
+    <li><strong>Uygulama içinden:</strong> Skor Tablosu → Adı değiştir → "Skor tablosu kaydımı ve skorlarımı sil". Kaydın ve tüm skorların anında ve kalıcı olarak silinir.</li>
+    <li><strong>E-posta ile:</strong> Ayrıntılar <a href="hesap-silme.html">hesap ve veri silme</a> sayfasında.</li>
+  </ul>
+
+  <h2>İzinler</h2>
+  <table>
+    <tr><th>İzin</th><th>Neden</th></tr>
+    <tr><td>İnternet</td><td>Yalnızca skor tablosu için: skor göndermek ve sıralamayı görüntülemek. Oyun internetsiz de oynanır.</td></tr>
+  </table>
+
+  <h2>Çocuklar</h2>
+  <p>Mavi Kod 13 yaş altı çocuklara yönelik değildir ve 13 yaş altındaki kullanıcılardan bilerek veri toplamaz. 13 yaş altındaki bir çocuğun skor tablosuna katıldığını düşünüyorsan bize yaz; kaydı silelim.</p>
+
+  <h2>Hakların</h2>
+  <p>KVKK ve GDPR kapsamında verilerine erişme, düzeltme ve silinmesini isteme hakkın vardır. Takma adını uygulama içinden değiştirebilir, kaydını silebilir ya da aşağıdaki adresten talepte bulunabilirsin.</p>
+
+  <h2>Değişiklikler</h2>
+  <p>Bu politika güncellenirse yeni sürüm bu sayfada yayınlanır ve üstteki tarih değiştirilir.</p>
+
+  <h2>İletişim</h2>
+  <p>Sorular ve veri talepleri için: <a href="mailto:drtekinakyazi@gmail.com">drtekinakyazi@gmail.com</a></p>
+
+  <section class="en">
+    <h2>Summary in English</h2>
+    <p>Mavi Kod requires no account to play. High score, sound setting, heart balance and unlocked characters are stored only on your device. Joining the online leaderboard is optional; if you join, your chosen nickname (shown publicly), a randomly generated player ID and secret (stored only as a hash), and your run results (score, distance, patients saved, hearts, run duration, character, date) are sent to our server hosted by Supabase in the EU (Germany) over HTTPS. No name, email, location, device ID or advertising ID is collected; there are no ads, analytics or trackers, and no data is shared or sold. You can delete your leaderboard profile and all scores at any time in the app (Leaderboard → Change name → delete), or by email. The app is not directed at children under 13. Contact: drtekinakyazi@gmail.com</p>
+  </section>
+
+  <footer>© 2026 Mavi Kod · <a href="./">Gizlilik Politikası</a> · <a href="hesap-silme.html">Hesap ve veri silme</a></footer>
+</main>
+</body>
+</html>
