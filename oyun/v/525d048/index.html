@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- flutter build web --base-href ile değiştirilir -->
+  <base href="/mavi-kod-privacy/oyun/v/525d048/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Mavi Kod: Hastane koridorunda sonsuz koşu! Sedyeleri, ıslak zemini ve ziyaretçileri aş, Mavi Kod çağrısına yetiş, canlı skor tablosunda yarış.">
+  <meta name="theme-color" content="#0A1F3A">
+
+  <!-- Paylaşım önizlemesi -->
+  <meta property="og:title" content="Mavi Kod: Hastane Koşusu">
+  <meta property="og:description" content="Hastane koridorunda sonsuz koşu! Mavi Kod çağrısına yetiş, skor tablosunda yarış.">
+  <meta property="og:image" content="icons/Icon-512.png">
+
+  <!-- iPhone: Ana Ekrana Ekle ile tam ekran uygulama gibi açılır -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mavi Kod">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Mavi Kod: Hastane Koşusu</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #0A1F3A; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; background: radial-gradient(circle at 50% 40%, #12355f 0%, #0A1F3A 70%);
+      color: #fff; font: 600 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .35s ease;
+    }
+    #loading img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 0 40px rgba(31,111,229,.7); }
+    #loading .t { font-size: 30px; font-weight: 900; letter-spacing: -.5px; text-shadow: 0 4px 0 #0d3a85; }
+    #loading .t span { color: #5fb0ff; }
+    #loading svg { width: 220px; height: 40px; }
+    #loading path { fill: none; stroke: #3dffb0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 420; animation: ecg 1.6s linear infinite; filter: drop-shadow(0 0 5px #3dffb0); }
+    #loading .s { opacity: .75; font-weight: 500; font-size: 14px; }
+    #retry { margin-top: 6px; padding: 12px 26px; border: 0; border-radius: 14px; background: #2f7bf0; color: #fff;
+      font: 800 16px system-ui, -apple-system, sans-serif; box-shadow: 0 4px 0 #0d3a85; }
+    #err { max-width: 86vw; font: 12px/1.4 ui-monospace, Menlo, monospace; opacity: .55; text-align: center; word-break: break-word; }
+    @keyframes ecg { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { #loading path { animation: none; stroke-dasharray: none; } }
+  </style>
+</head>
+<body>
+  <div id="loading" aria-live="polite">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="t">MAVİ<span> KOD</span></div>
+    <svg viewBox="0 0 220 40" aria-hidden="true"><path d="M0 22 H50 l6 -5 l6 5 H80 l5 6 l8 -24 l8 30 l6 -9 H125 l8 -7 l9 7 H220"/></svg>
+    <div class="s">Koridor hazırlanıyor…</div>
+  </div>
+  <script>
+    (function () {
+      var started = false, errs = [];
+      function hide() {
+        started = true;
+        var l = document.getElementById('loading');
+        if (!l) return;
+        l.style.opacity = '0';
+        setTimeout(function () { l.remove(); }, 400);
+      }
+      window.addEventListener('flutter-first-frame', hide);
+      // Açılmazsa: hatayı ekranda göster ve tek dokunuşla temiz yeniden yükleme sun.
+      function problem(msg) {
+        if (started) return;
+        var l = document.getElementById('loading');
+        if (!l) return;
+        var s = l.querySelector('.s');
+        s.textContent = 'Oyun açılamadı. Bağlantını kontrol edip yeniden dene.';
+        if (!document.getElementById('retry')) {
+          var b = document.createElement('button');
+          b.id = 'retry';
+          b.textContent = 'Yeniden yükle';
+          b.onclick = function () {
+            var u = location.href.split('#')[0].replace(/[?&]r=\d+/, '');
+            location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now());
+          };
+          l.appendChild(b);
+        }
+        if (msg) {
+          errs.push(String(msg).slice(0, 160));
+          var d = document.getElementById('err') || l.appendChild(Object.assign(document.createElement('div'), { id: 'err' }));
+          d.textContent = errs.slice(-3).join(' | ');
+        }
+      }
+      window.addEventListener('error', function (e) {
+        problem((e.message || (e.target && (e.target.src || e.target.href)) || 'hata'));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        problem(e.reason && (e.reason.message || e.reason));
+      });
+      setTimeout(function () { problem(); }, 25000);
+    })();
+  </script>
+  <script>
+    // Eski sürümlerden kalan service worker ve önbellekleri temizle.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister(); });
+      }).catch(function () {});
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
