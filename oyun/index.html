@@ -61,14 +61,16 @@
     });
   </script>
   <script>
-    // Performans: 3x ekranlı telefonlarda oyunu 2x çözünürlükte çiz (piksel sayısı ~%55 azalır,
-    // gözle fark edilmez). Flutter yüklenmeden önce ayarlanmalı.
-    (function () {
-      var real = window.devicePixelRatio || 1;
-      if (real > 2) {
-        try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return 2; } }); } catch (e) {}
+    // Eski sürümlerden kalan service worker'ları kaldır: güncellemeden sonra eski dosyaların
+    // yenileriyle karışıp oyunun açılmamasına/donmasına yol açabiliyordu.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        rs.forEach(function (r) { r.unregister(); });
+      }).catch(function () {});
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
       }
-    })();
+    }
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
