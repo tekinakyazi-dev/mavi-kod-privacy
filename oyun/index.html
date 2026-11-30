@@ -60,6 +60,16 @@
       setTimeout(function () { l.remove(); }, 400);
     });
   </script>
+  <script>
+    // Performans: 3x ekranlı telefonlarda oyunu 2x çözünürlükte çiz (piksel sayısı ~%55 azalır,
+    // gözle fark edilmez). Flutter yüklenmeden önce ayarlanmalı.
+    (function () {
+      var real = window.devicePixelRatio || 1;
+      if (real > 2) {
+        try { Object.defineProperty(window, 'devicePixelRatio', { get: function () { return 2; } }); } catch (e) {}
+      }
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
