@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <!-- flutter build web --base-href ile değiştirilir -->
-  <base href="/mavi-kod-privacy/oyun/">
+  <base href="/mavi-kod-privacy/oyun/v/510fd2a/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -41,6 +41,9 @@
     #loading path { fill: none; stroke: #3dffb0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
       stroke-dasharray: 420; animation: ecg 1.6s linear infinite; filter: drop-shadow(0 0 5px #3dffb0); }
     #loading .s { opacity: .75; font-weight: 500; font-size: 14px; }
+    #retry { margin-top: 6px; padding: 12px 26px; border: 0; border-radius: 14px; background: #2f7bf0; color: #fff;
+      font: 800 16px system-ui, -apple-system, sans-serif; box-shadow: 0 4px 0 #0d3a85; }
+    #err { max-width: 86vw; font: 12px/1.4 ui-monospace, Menlo, monospace; opacity: .55; text-align: center; word-break: break-word; }
     @keyframes ecg { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { #loading path { animation: none; stroke-dasharray: none; } }
   </style>
@@ -53,23 +56,57 @@
     <div class="s">Koridor hazırlanıyor…</div>
   </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var l = document.getElementById('loading');
-      if (!l) return;
-      l.style.opacity = '0';
-      setTimeout(function () { l.remove(); }, 400);
-    });
+    (function () {
+      var started = false, errs = [];
+      function hide() {
+        started = true;
+        var l = document.getElementById('loading');
+        if (!l) return;
+        l.style.opacity = '0';
+        setTimeout(function () { l.remove(); }, 400);
+      }
+      window.addEventListener('flutter-first-frame', hide);
+      // Açılmazsa: hatayı ekranda göster ve tek dokunuşla temiz yeniden yükleme sun.
+      function problem(msg) {
+        if (started) return;
+        var l = document.getElementById('loading');
+        if (!l) return;
+        var s = l.querySelector('.s');
+        s.textContent = 'Oyun açılamadı. Bağlantını kontrol edip yeniden dene.';
+        if (!document.getElementById('retry')) {
+          var b = document.createElement('button');
+          b.id = 'retry';
+          b.textContent = 'Yeniden yükle';
+          b.onclick = function () {
+            var u = location.href.split('#')[0].replace(/[?&]r=\d+/, '');
+            location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now());
+          };
+          l.appendChild(b);
+        }
+        if (msg) {
+          errs.push(String(msg).slice(0, 160));
+          var d = document.getElementById('err') || l.appendChild(Object.assign(document.createElement('div'), { id: 'err' }));
+          d.textContent = errs.slice(-3).join(' | ');
+        }
+      }
+      window.addEventListener('error', function (e) {
+        problem((e.message || (e.target && (e.target.src || e.target.href)) || 'hata'));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        problem(e.reason && (e.reason.message || e.reason));
+      });
+      setTimeout(function () { problem(); }, 25000);
+    })();
   </script>
   <script>
-    // Eski sürümlerden kalan service worker'ları kaldır: güncellemeden sonra eski dosyaların
-    // yenileriyle karışıp oyunun açılmamasına/donmasına yol açabiliyordu.
+    // Eski sürümlerden kalan service worker ve önbellekleri temizle.
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistrations().then(function (rs) {
         rs.forEach(function (r) { r.unregister(); });
       }).catch(function () {});
-      if (window.caches && caches.keys) {
-        caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
-      }
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
     }
   </script>
   <script src="flutter_bootstrap.js" async></script>
